@@ -1,16 +1,9 @@
 /**
  * @file src/services/apiClient.ts
- * @description Centralized REST API client for communicating with Aurora's Express backend.
- *
- * 1. What this file does:
- *    Wraps `fetch` with base URL resolution, Bearer token injection, JSON/FormData handling,
- *    and consistent error extraction.
- * 2. Why this file exists:
- *    Provides a single point to swap transport (e.g., local Express API -> Supabase SDK)
- *    without modifying UI components.
- * 3. Dependencies: `src/types/index.ts`.
- * 4. Used by: `AuthContext.tsx` and feature modules (`discovery`, `creator`, `freelancing`, `profile`, `assistant`).
+ * @description Centralized REST API client with automatic static-host fallback for GitHub Pages.
  */
+
+import { handleDemoApiRequest } from './demoRuntimeStore';
 
 const TOKEN_STORAGE_KEY = 'aurora_session_token';
 
@@ -53,8 +46,17 @@ export async function apiRequest<T>(
   options: RequestInit = {}
 ): Promise<T> {
   const token = getStoredToken();
-  const headers = new Headers(options.headers);
 
+  // Static GitHub Pages build without a configured remote API uses local demo runtime directly
+  if (import.meta.env.VITE_GH_PAGES === 'true' && !import.meta.env.VITE_API_BASE_URL?.trim()) {
+    try {
+      return await handleDemoApiRequest<T>(endpoint, options, token);
+    } catch (err) {
+      throw new ApiError(err instanceof Error ? err.message : 'Demo error', 400);
+    }
+  }
+
+  const headers = new Headers(options.headers);
   if (token) {
     headers.set('Authorization', `Bearer ${token}`);
   }

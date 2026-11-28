@@ -17,6 +17,8 @@ const SIZE_MAP = {
 };
 
 export function AuroraLogo({ size = 'md', talking = false, className = '' }: AuroraLogoProps) {
+  const logoSrc = `${import.meta.env.BASE_URL}images/aurora-logo.jpg`;
+
   return (
     <div
       className={`relative rounded-full aurora-celestial-ring p-[1.5px] shrink-0 ${
@@ -25,7 +27,7 @@ export function AuroraLogo({ size = 'md', talking = false, className = '' }: Aur
     >
       <div className="w-full h-full rounded-full overflow-hidden bg-[#050812]">
         <img
-          src="/images/aurora-logo.jpg"
+          src={logoSrc}
           alt="Aurora Logo"
           className="w-full h-full object-cover object-center scale-105"
         />
