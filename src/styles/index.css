@@ -1,0 +1,191 @@
+/**
+ * @file src/styles/index.css
+ * @description Aurora design tokens (#EBE2CC, #DED6C1, #CFC6B1, #B7B09E) and glowing gradient utilities.
+ */
+
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --aurora-ivory: #EBE2CC;
+    --aurora-sand: #DED6C1;
+    --aurora-parchment: #CFC6B1;
+    --aurora-taupe: #B7B09E;
+
+    --aurora-bg: #EBE2CC;
+    --aurora-surface: #DED6C1;
+    --aurora-surface-elevated: #F4EDE0;
+    --aurora-surface-muted: #CFC6B1;
+    --aurora-border: #B7B09E;
+    --aurora-text: #1F1B16;
+    --aurora-text-muted: #5C5549;
+    --aurora-accent: #6366F1;
+    --aurora-accent-secondary: #EC4899;
+  }
+
+  .dark {
+    --aurora-bg: #141210;
+    --aurora-surface: #1D1A17;
+    --aurora-surface-elevated: #24201C;
+    --aurora-surface-muted: #2B2621;
+    --aurora-border: #3D362E;
+    --aurora-text: #EBE2CC;
+    --aurora-text-muted: #B7B09E;
+    --aurora-accent: #818CF8;
+    --aurora-accent-secondary: #F472B6;
+  }
+
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  body {
+    background-color: var(--aurora-bg);
+    color: var(--aurora-text);
+    margin: 0;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  }
+}
+
+/* Warm Cream & Glowing Aurora Ambient Canvas */
+.aurora-glow-backdrop {
+  background-color: var(--aurora-bg);
+  background-image:
+    radial-gradient(circle at 12% 15%, rgba(245, 158, 11, 0.18), transparent 38%),
+    radial-gradient(circle at 86% 18%, rgba(236, 72, 153, 0.16), transparent 40%),
+    radial-gradient(circle at 52% 85%, rgba(99, 102, 241, 0.16), transparent 45%),
+    radial-gradient(circle at 82% 78%, rgba(16, 185, 129, 0.14), transparent 36%);
+}
+
+/* Glowing Multi-Stop Gradient Ring (Insta Stories / Profile / Badges) */
+.aurora-glow-ring {
+  background: linear-gradient(135deg, #F59E0B, #EC4899, #8B5CF6, #10B981);
+  box-shadow:
+    0 0 18px rgba(236, 72, 153, 0.28),
+    0 0 28px rgba(245, 158, 11, 0.22);
+}
+
+/* Glowing Gradient Primary CTA */
+.aurora-glow-btn {
+  background: linear-gradient(135deg, #6366F1 0%, #EC4899 52%, #F59E0B 100%);
+  box-shadow:
+    0 6px 20px -4px rgba(236, 72, 153, 0.45),
+    0 4px 14px -2px rgba(99, 102, 241, 0.35);
+}
+.aurora-glow-btn:hover {
+  box-shadow:
+    0 8px 26px -3px rgba(236, 72, 153, 0.6),
+    0 6px 18px -2px rgba(245, 158, 11, 0.42);
+}
+
+/* Fiverr-inspired Emerald + Warm Gold Glow Accent */
+.aurora-work-glow {
+  background: linear-gradient(135deg, #059669 0%, #10B981 55%, #F59E0B 100%);
+  box-shadow: 0 6px 20px -4px rgba(16, 185, 129, 0.42);
+}
+
+/* Subtle Glowing Warm Surface Card */
+.aurora-surface-card {
+  background-color: var(--aurora-surface);
+  border-color: var(--aurora-border);
+  box-shadow:
+    0 8px 28px -12px rgba(72, 58, 38, 0.18),
+    0 0 0 1px rgba(183, 176, 158, 0.22);
+}
+
+.aurora-glow-hover {
+  transition: box-shadow 0.25s ease, transform 0.2s ease, border-color 0.25s ease;
+}
+.aurora-glow-hover:hover {
+  box-shadow:
+    0 12px 32px -10px rgba(236, 72, 153, 0.24),
+    0 6px 20px -8px rgba(99, 102, 241, 0.22);
+}
+
+.reels-snap-container {
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+.reel-slide {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Aurora Celestial Girl Emblem & Talking Animations */
+.aurora-celestial-ring {
+  background: linear-gradient(135deg, #10B981, #06B6D4, #8B5CF6, #EC4899);
+  box-shadow:
+    0 0 18px rgba(16, 185, 129, 0.35),
+    0 0 26px rgba(6, 182, 212, 0.28);
+}
+
+@keyframes auroraIdleFloat {
+  0%, 100% { transform: scale(1) translateY(0px); }
+  50% { transform: scale(1.015) translateY(-2px); }
+}
+
+@keyframes auroraTalkPulse {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  25% { transform: scale(1.03) translateY(-1px); filter: brightness(1.1); }
+  50% { transform: scale(1.015) translateY(1px); filter: brightness(1.05); }
+  75% { transform: scale(1.035) translateY(-1px); filter: brightness(1.14); }
+}
+
+@keyframes auroraMouthPulse {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.8, 0.55); opacity: 0.35; }
+  30% { transform: translate(-50%, -50%) scale(1.25, 1.15); opacity: 0.85; }
+  60% { transform: translate(-50%, -50%) scale(0.95, 0.75); opacity: 0.5; }
+  85% { transform: translate(-50%, -50%) scale(1.3, 1.05); opacity: 0.9; }
+}
+
+@keyframes auroraWaveBar {
+  0%, 100% { transform: scaleY(0.25); opacity: 0.6; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+@keyframes auroraSonarRing {
+  0% { transform: translate(-50%, -50%) scale(0.75); opacity: 0.7; }
+  100% { transform: translate(-50%, -50%) scale(1.65); opacity: 0; }
+}
+
+.aurora-girl-idle {
+  animation: auroraIdleFloat 6s ease-in-out infinite;
+}
+
+.aurora-girl-talking {
+  animation: auroraTalkPulse 0.65s ease-in-out infinite;
+}
+
+.aurora-talking-pulse {
+  box-shadow:
+    0 0 22px rgba(16, 185, 129, 0.65),
+    0 0 36px rgba(6, 182, 212, 0.5);
+}
+
+.aurora-mouth-glow {
+  animation: auroraMouthPulse 0.38s ease-in-out infinite;
+}
+
+.aurora-sonar-ring {
+  animation: auroraSonarRing 1.4s ease-out infinite;
+}
+
+.aurora-wave-bar {
+  transform-origin: center;
+  animation: auroraWaveBar 0.55s ease-in-out infinite;
+}

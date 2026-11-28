@@ -1,0 +1,4 @@
+-- Migration 001: Initial Aurora Unified Schema
+-- Matches backend/schemas/schema.sql for versioned migration tracking.
+-- For PostgreSQL / Supabase deployment, replace TEXT JSON columns with JSONB
+-- and enable Row Level Security (RLS) policies scoped by auth.uid().
